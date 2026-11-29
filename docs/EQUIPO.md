@@ -25,7 +25,7 @@ Cada parte incluye sus pantallas, módulo de NestJS, Swagger y pruebas. Juan tam
 - `backend/src/access/`: comprobación de integrantes y administradores.
 - `backend/src/common/`: `params.ts` (`uuidPipe`, `requireHomeId`), `validators.ts` (`Trim`, `OmitOnly`, `Nullable`, `IsOffsetDateTime` e importes), `swagger.ts` y reglas compartidas de dinero y permisos. Conservan los mensajes y formatos de la API anterior.
 - `backend/src/database/`: consultas y transacciones de PostgreSQL.
-- `src/server/notifications.ts`: compatibilidad temporal para los módulos que siguen en la API anterior.
+- `src/server/notifications.ts`: versión anterior del servicio de avisos. Ya no la usa ningún módulo; solo la conservan algunas pruebas. El código nuevo usa `backend/src/notifications/`.
 
 Los permisos siempre se revisan en el servidor. Para cambiar la base, añadir una migración nueva en `db/`, sin editar las que ya compartimos.
 
