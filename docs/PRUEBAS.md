@@ -42,6 +42,6 @@ Integración y E2E crean datos temporales y los borran al terminar. Postman arch
 
 ## En GitHub
 
-[GitHub Actions](https://github.com/Jfrc72/Roomie/actions/workflows/pruebas.yml) está preparado para revisar lint, tipos, unitarias, cobertura y compilación. Después inicia Docker y ejecuta integración, Postman y navegador. Guarda los informes y registros como archivos del resultado. Estos cambios todavía no se han publicado ni ejecutado en Actions.
+[GitHub Actions](https://github.com/Jfrc72/Roomie/actions/workflows/pruebas.yml) revisa en cada push y en cada pull request lint, tipos, unitarias, cobertura y compilación. Después inicia Docker y ejecuta integración, las tres colecciones de Postman y navegador. Guarda los informes y registros como archivos del resultado. Las corridas de la integración final de los módulos de los tres terminaron en verde.
 
 Para comprobar una aplicación ya iniciada, usar `E2E_EXTERNAL_SERVER=true`. `APP_URL` debe indicar su dirección y `DATABASE_URL` su base de pruebas.
