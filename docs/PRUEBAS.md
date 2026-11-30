@@ -30,7 +30,7 @@ Para guardar un resultado de Newman: `npm run test:postman -- --reporters cli,js
 
 La colección de Miguel tiene estas carpetas: 00 seguridad sin sesión, 01 preparación (tres cuentas y un hogar propios con correos únicos), 02 gastos y pagos, 03 lista de compras, 04 mantenimiento, 05 votaciones, 06 documentación OpenAPI y 07 limpieza. Cada solicitud comprueba el código HTTP y la forma `{data}` o `{error}`, y las de lectura verifican los valores (cuotas que suman el total, saldos, contadores, quién compró, recuentos ocultos mientras la votación está abierta, anonimato). Antes de migrar, se ejecutó contra la implementación anterior en Next.js: pasó todo salvo los casos que dependen del contrato nuevo (campos opcionales y documentación OpenAPI). Eso comprobó que NestJS conserva el comportamiento que ya usaban las pantallas.
 
-La colección de Tomás revisa tareas, recursos, reservas, reglamento, reportes, el estado y las validaciones del asistente, permisos de integrantes y visitantes, origen de las escrituras, Inicio y Swagger. No envía consultas al modelo de IA. El camino con IA real se probó con un simulador local de la API de Anthropic; falta probarlo con una clave real.
+La colección de Tomás revisa tareas, recursos, reservas, reglamento, reportes, el estado y las validaciones del asistente, permisos de integrantes y visitantes, origen de las escrituras, Inicio y Swagger. No envía consultas al modelo de IA. El camino con IA real se probó con un simulador local de la API de Anthropic y después con una clave real.
 
 ## Navegador
 
