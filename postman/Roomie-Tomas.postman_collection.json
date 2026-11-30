@@ -575,6 +575,46 @@
       ]
     },
     {
+      "name": "15a Editar el recurso como administrador",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          }
+        ],
+        "url": "{{baseUrl}}/resources/{{resourceId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Lavadora del patio\",\n  \"description\": \"Al lado del lavadero\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 200\", () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"data\"));",
+              "pm.test(\"Mensaje esperado\", () => pm.expect(json.data.message).to.eql(\"Recurso actualizado.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "16 Reservar el recurso",
       "request": {
         "method": "POST",
@@ -1169,6 +1209,71 @@
               "pm.test(\"Código HTTP 403\", () => pm.response.to.have.status(403));",
               "const json = pm.response.json();",
               "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"error\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31a Un integrante no puede editar el recurso",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          }
+        ],
+        "url": "{{baseUrl}}/resources/{{resourceId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cambio sin permiso\",\n  \"description\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 403\", () => pm.response.to.have.status(403));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"error\"));",
+              "pm.test(\"Mensaje esperado\", () => pm.expect(json.error).to.eql(\"Esta acción requiere el rol de administrador.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31b Confirmar que se guardó la edición",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/resources?homeId={{homeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 200\", () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"data\"));",
+              "pm.test(\"Se guardaron el nombre y la descripción nuevos\", () => {",
+              "  const resource = json.data.find(item => item.id === pm.collectionVariables.get(\"resourceId\"));",
+              "  pm.expect(resource).to.include({\"name\":\"Lavadora del patio\",\"description\":\"Al lado del lavadero\"});",
+              "});"
             ]
           }
         }

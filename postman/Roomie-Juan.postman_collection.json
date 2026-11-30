@@ -428,6 +428,37 @@
       ]
     },
     {
+      "name": "11a No retirar al último administrador",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          }
+        ],
+        "url": "{{baseUrl}}/homes/{{homeId}}/members/{{ownerMembershipId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 409\", () => pm.response.to.have.status(409));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"error\"));",
+              "pm.test(\"Mensaje esperado\", () => pm.expect(json.error).to.eql(\"Debe quedar al menos un administrador. Asigna otro primero.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "12 No cerrar la cuenta dejando un hogar sin administrador",
       "request": {
         "method": "DELETE",
@@ -2137,6 +2168,137 @@
               "pm.test(\"Código HTTP 404\", () => pm.response.to.have.status(404));",
               "const json = pm.response.json();",
               "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"error\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58a Entrar como administrador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{ownerEmail}}\",\n  \"password\": \"{{newPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 200\", () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"data\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58b Retirar al integrante del apartamento",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          }
+        ],
+        "url": "{{baseUrl}}/homes/{{homeId}}/members/{{memberMembershipId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 200\", () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"data\"));",
+              "pm.test(\"Mensaje esperado\", () => pm.expect(json.data.message).to.eql(\"Integrantes actualizados.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58c Entrar como integrante retirado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{memberEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 200\", () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"data\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58d El integrante retirado ya no ve el apartamento",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/homes/{{homeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código HTTP 403\", () => pm.response.to.have.status(403));",
+              "const json = pm.response.json();",
+              "pm.test(\"Formato de respuesta\", () => pm.expect(json).to.have.property(\"error\"));",
+              "pm.test(\"Mensaje esperado\", () => pm.expect(json.error).to.eql(\"No tienes acceso a este apartamento.\"));"
             ]
           }
         }

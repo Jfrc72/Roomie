@@ -22,7 +22,11 @@ npm run test:postman:miguel
 npm run test:postman:tomas
 ```
 
-Con los módulos de los tres integrados pasaron las 98 pruebas de integración y las tres colecciones de Postman: la de Juan (68 solicitudes, 150 comprobaciones), la de Miguel (217 solicitudes, 565 comprobaciones) y la de Tomás (65 solicitudes, 158 comprobaciones). Revisan respuestas válidas, entradas incorrectas, permisos, cupo del hogar, último administrador, sesiones, invitaciones, avisos propios, reparto de gastos, abonos, deshacer eliminaciones, votaciones, tareas, reservas, reglamento y asistente.
+Pasaron las 98 pruebas de integración. En Postman completamos las 65 operaciones de Swagger al agregar el retiro de integrantes y la edición de recursos. Corrimos las tres colecciones con una base de prueba.
+
+- Juan pasó 73 solicitudes y 163 comprobaciones.
+- Miguel pasó 217 solicitudes y 565 comprobaciones.
+- Tomás pasó 68 solicitudes y 167 comprobaciones.
 
 Las colecciones están en `postman/`. Al importarlas en Postman, las variables `baseUrl` y `origin` apuntan a `http://localhost:3000/api` y `http://localhost:3000`. Si cambia el puerto, cambiar ambas. Ejecutar cada colección completa y en orden: crea sus cuentas de prueba, guarda sus datos en variables y al terminar archiva su hogar y cierra esas cuentas. No hay variable `token` porque la sesión va en una cookie `HttpOnly` que guarda el propio Postman. No habilitan correos ni push.
 
